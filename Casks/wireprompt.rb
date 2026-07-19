@@ -4,22 +4,22 @@ cask "wireprompt" do
 
   on_macos do
     on_intel do
-      sha256 "281093e7dfbcfff7dc1091445c644ef125182433abde8b889e7eeb31e629837d"
+      sha256 "43cc4702fddbbb108454684759d3d6ea28a9625caf065e1468778303804aac7b"
       url "https://github.com/zkrebbekx/wireprompt/releases/download/v#{version}/wireprompt_#{version}_darwin_amd64.tar.gz"
     end
     on_arm do
-      sha256 "3989d4eca66859a9f760f1268c520f2afbebfd6a3d1aeb2b9224d108357327cf"
+      sha256 "caa6a04a6cd3116df5cd697f589558fa186ef79d97ea760baf9bebd4faf576bd"
       url "https://github.com/zkrebbekx/wireprompt/releases/download/v#{version}/wireprompt_#{version}_darwin_arm64.tar.gz"
     end
   end
 
   on_linux do
     on_intel do
-      sha256 "cd8f1e54040d5ffd6df4ff27b67ddb7b4f3a6d1708b5404abe450d38db9b164e"
+      sha256 "0b0f1641317561aec2861747ecb7284fcac8dcdce0bf3d4d08d2f63167ebd914"
       url "https://github.com/zkrebbekx/wireprompt/releases/download/v#{version}/wireprompt_#{version}_linux_amd64.tar.gz"
     end
     on_arm do
-      sha256 "7959eb92b807211b9b6f47e211d31426988babcb5e42c792e1be027eeb790c12"
+      sha256 "4cc24c766162eac619a933a68c34b61af30f19b2c4b9b8a2df68ceefd93dfea4"
       url "https://github.com/zkrebbekx/wireprompt/releases/download/v#{version}/wireprompt_#{version}_linux_arm64.tar.gz"
     end
   end
@@ -33,6 +33,12 @@ cask "wireprompt" do
   end
 
   binary "wireprompt"
+
+  postflight do
+    if system_command("/usr/bin/xattr", args: ["-h"]).exit_status == 0
+      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/wireprompt"]
+    end
+  end
 
   # No zap stanza required
 
